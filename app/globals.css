@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+
+/* CSS Custom Properties for RTL support */
+:root {
+  --padding-start: padding-left;
+  --padding-end: padding-right;
+  --margin-start: margin-left;
+  --margin-end: margin-right;
+  --border-start: border-left;
+  --border-end: border-right;
+  --start: left;
+  --end: right;
+}
+
+[dir="rtl"] {
+  --padding-start: padding-right;
+  --padding-end: padding-left;
+  --margin-start: margin-right;
+  --margin-end: margin-left;
+  --border-start: border-right;
+  --border-end: border-left;
+  --start: right;
+  --end: left;
+}
+
+/* Font families */
+.font-inter {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-arabic {
+  font-family: 'Cairo', 'Tajawal', 'Amiri', system-ui, sans-serif;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* RTL-specific typography */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] div,
+[dir="rtl"] span {
+  text-align: right;
+}
+
+/* Button and form element adjustments for RTL */
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input[type="url"] {
+  direction: ltr;
+  text-align: right;
+}
+
+[dir="rtl"] input[type="text"],
+[dir="rtl"] textarea {
+  text-align: right;
+}
+
+/* Margin and padding utilities with logical properties */
+.ms-1 { margin-inline-start: 0.25rem; }
+.ms-2 { margin-inline-start: 0.5rem; }
+.ms-3 { margin-inline-start: 0.75rem; }
+.ms-4 { margin-inline-start: 1rem; }
+.ms-auto { margin-inline-start: auto; }
+
+.me-1 { margin-inline-end: 0.25rem; }
+.me-2 { margin-inline-end: 0.5rem; }
+.me-3 { margin-inline-end: 0.75rem; }
+.me-4 { margin-inline-end: 1rem; }
+.me-auto { margin-inline-end: auto; }
+
+.ps-1 { padding-inline-start: 0.25rem; }
+.ps-2 { padding-inline-start: 0.5rem; }
+.ps-3 { padding-inline-start: 0.75rem; }
+.ps-4 { padding-inline-start: 1rem; }
+
+.pe-1 { padding-inline-end: 0.25rem; }
+.pe-2 { padding-inline-end: 0.5rem; }
+.pe-3 { padding-inline-end: 0.75rem; }
+.pe-4 { padding-inline-end: 1rem; }
+
+/* Border utilities */
+.border-start { border-inline-start: 1px solid #e5e7eb; }
+.border-end { border-inline-end: 1px solid #e5e7eb; }
+
+/* Text alignment */
+.text-start { text-align: start; }
+.text-end { text-align: end; }
+
+/* CV Template RTL Support */
+.cv-template[data-locale="ar"] {
+  font-family: 'Cairo', 'Tajawal', 'Amiri', system-ui, sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+.cv-template[data-locale="ar"] .cv-name {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cv-template[data-locale="ar"] .cv-section-title {
+  border-right: 3px solid;
+  border-left: none;
+  padding-right: 1rem;
+  padding-left: 0;
+}
